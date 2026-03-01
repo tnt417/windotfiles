@@ -9,6 +9,12 @@ set easymotion
 set textobj-entire
 set ReplaceWithRegister
 set exchange
+set clipboard+=unnamed
+set clipboard+=ideaput
+
+nnoremap <leader>sv :e ~/.ideavimrc<CR>
+nnoremap <F5> :action IdeaVim.ReloadVimRc.reload<CR>
+
 " Trying the new syntax
 Plug 'machakann/vim-highlightedyank'
 
@@ -28,7 +34,6 @@ set nu
 """ Idea specific settings ------------------
 set ideajoin
 set ideastatusicon=gray
-set clipboard^=unnamedplus,unnamed
 
 """ My Mappings -----------------------------
 map <leader>f <Plug>(easymotion-s)
@@ -39,12 +44,11 @@ map <leader>r <Action>(RenameElement)
 map <leader>c <Action>(Stop)
 map <leader>z <Action>(ToggleDistractionFreeMode)
 
-map <leader>s <Action>(SelectInProjectView)
 map <leader>a <Action>(Annotate)
 map <leader>h <Action>(Vcs.ShowTabbedFileHistory)
 map <S-Space> <Action>(GotoNextError)
 
-" Reformat the current line only
+m Reformat the current line only
 map <leader>l V<Action>(ReformatCode)
 
 map <leader>b <Action>(ToggleLineBreakpoint)
